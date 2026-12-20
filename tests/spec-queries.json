@@ -1,0 +1,36 @@
+{
+  "must_pass": [
+    "SELECT * FROM mymusic.nhacsi LIMIT 1000;",
+    "SELECT idNhacsi, tenNhacsi FROM nhacsi WHERE tenNhacsi LIKE 'P%' ORDER BY tenNhacsi;",
+    "SELECT * FROM nhacsi WHERE tenNhacsi LIKE 'P%' AND (idNhacsi = 2 OR idNhacsi = 6);",
+    "SELECT bannhac.tenBannhac, bannhac.idNhacsi AS idNS_BN, nhacsi.idNhacsi AS idNS_NS, nhacsi.tenNhacsi FROM bannhac INNER JOIN nhacsi ON bannhac.idNhacsi = nhacsi.idNhacsi;",
+    "SELECT banthuam.idBanthuam, bannhac.tenBannhac, casi.tenCasi FROM banthuam INNER JOIN bannhac ON banthuam.idBannhac = bannhac.idBannhac INNER JOIN casi ON banthuam.idCasi = casi.idCasi;",
+    "SELECT banthuam.idBanthuam, bannhac.tenBannhac, theloai.tenTheloai, nhacsi.tenNhacsi, casi.tenCasi FROM banthuam INNER JOIN bannhac ON banthuam.idBannhac = bannhac.idBannhac INNER JOIN theloai ON bannhac.idTheloai = theloai.idTheloai INNER JOIN nhacsi ON bannhac.idNhacsi = nhacsi.idNhacsi INNER JOIN casi ON banthuam.idCasi = casi.idCasi;",
+    "SELECT banthuam.idBanthuam, bannhac.tenBannhac, nhacsi.tenNhacsi AS tenTacgia, casi.tenCasi FROM banthuam INNER JOIN bannhac ON banthuam.idBannhac = bannhac.idBannhac INNER JOIN theloai ON bannhac.idTheloai = theloai.idTheloai INNER JOIN nhacsi ON bannhac.idNhacsi = nhacsi.idNhacsi INNER JOIN casi ON banthuam.idCasi = casi.idCasi WHERE casi.tenCasi = 'Lê Dung' AND theloai.tenTheloai = 'Nhạc trữ tình';"
+  ],
+  "must_reject_with_clear_error": [
+    "INSERT INTO bannhac (tenBannhac, idNhacsi, idTheloai) VALUES ('Bài mới', 999, 1); -- Lỗi khoá ngoài idNhacsi không tồn tại",
+    "INSERT INTO bannhac (tenBannhac, idNhacsi, idTheloai) VALUES ('Trường ca sông Lô', 2, 1); -- Lỗi trùng UNIQUE (tenBannhac, idNhacsi)",
+    "DELETE FROM nhacsi WHERE idNhacsi = 2; -- Lỗi SQL Error (1451) vì Văn Cao đang được bảng bannhac tham chiếu"
+  ],
+  "schema_sql": [
+    "CREATE DATABASE mymusic;",
+    "USE mymusic;",
+    "CREATE TABLE nhacsi (idNhacsi INT NOT NULL AUTO_INCREMENT, tenNhacsi VARCHAR(255) DEFAULT '', PRIMARY KEY (idNhacsi));",
+    "CREATE TABLE casi (idCasi INT NOT NULL AUTO_INCREMENT, tenCasi VARCHAR(255) DEFAULT '', PRIMARY KEY (idCasi));",
+    "CREATE TABLE theloai (idTheloai INT NOT NULL AUTO_INCREMENT, tenTheloai VARCHAR(255) DEFAULT '', PRIMARY KEY (idTheloai));",
+    "CREATE TABLE bannhac (idBannhac INT NOT NULL AUTO_INCREMENT, tenBannhac VARCHAR(255) DEFAULT '', idNhacsi INT DEFAULT 0, idTheloai INT DEFAULT 0, PRIMARY KEY (idBannhac), UNIQUE (tenBannhac, idNhacsi), FOREIGN KEY (idNhacsi) REFERENCES nhacsi(idNhacsi), FOREIGN KEY (idTheloai) REFERENCES theloai(idTheloai));",
+    "CREATE TABLE banthuam (idBanthuam INT NOT NULL AUTO_INCREMENT, idBannhac INT, idCasi INT, PRIMARY KEY (idBanthuam), UNIQUE (idBannhac, idCasi), FOREIGN KEY (idBannhac) REFERENCES bannhac(idBannhac), FOREIGN KEY (idCasi) REFERENCES casi(idCasi));"
+  ],
+  "seed_data_sql": [
+    "INSERT INTO nhacsi (idNhacsi, tenNhacsi) VALUES (1, 'Đỗ Nhuận'), (2, 'Văn Cao'), (3, 'Hoàng Việt'), (4, 'Nguyễn Tài Tuệ'), (5, 'Phú Quang'), (6, 'Phan Nhân'), (7, 'Phan Huỳnh Điểu');",
+    "INSERT INTO casi (idCasi, tenCasi) VALUES (1, 'Trần Khánh'), (2, 'Lê Dung'), (3, 'Tân Nhân'), (4, 'Quốc Hương'), (5, 'Doãn Tần');",
+    "INSERT INTO theloai (idTheloai, tenTheloai) VALUES (1, 'Nhạc cách mạng'), (2, 'Nhạc trữ tình');",
+    "INSERT INTO bannhac (idBannhac, tenBannhac, idNhacsi, idTheloai) VALUES (1, 'Du kích sông Thao', 1, 1), (2, 'Trường ca sông Lô', 2, 1), (3, 'Tình ca', 3, 2), (4, 'Xa khơi', 4, 2), (5, 'Việt Nam quê hương tôi', 1, 2), (6, 'Tiến về Hà Nội', 2, 1), (7, 'Hà Nội niềm tin và hi vọng', 6, 1), (8, 'Hành khúc ngày và đêm', 7, 1);",
+    "INSERT INTO banthuam (idBanthuam, idBannhac, idCasi) VALUES (1, 1, 5), (2, 2, 2), (3, 3, 1), (4, 4, 3), (5, 5, 4), (6, 6, 5), (7, 7, 4), (8, 8, 2), (9, 2, 1), (10, 6, 4);"
+  ],
+  "extra_exercise_schema": [
+    "CREATE TABLE tinhthanhpho (idTinh INT NOT NULL AUTO_INCREMENT, tenTinh VARCHAR(255), PRIMARY KEY (idTinh));",
+    "CREATE TABLE quanhuyen (idQuanhuyen INT NOT NULL AUTO_INCREMENT, tenQuanhuyen VARCHAR(255), dienTich REAL, danSo INT, idTinh INT, PRIMARY KEY (idQuanhuyen), FOREIGN KEY (idTinh) REFERENCES tinhthanhpho(idTinh));"
+  ]
+}

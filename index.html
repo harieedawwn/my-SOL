@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My SOL</title>
+<meta name="claude:search" content="My SOL is a MySQL practice workbench that looks and works like HeidiSQL, for the grade 11 database lessons. Students browse a database tree, design tables with keys, edit rows in a data grid and run SQL queries, while a log shows the SQL behind every click. Light, modern desktop-app look that also runs on phones in landscape. Also known as a SQL playground, database client or HeidiSQL trainer.">
+<meta name="description" content="Practise MySQL and HeidiSQL in the browser: tables, keys, data grid, queries and SQL log.">
+<meta name="theme-color" content="#f3f5f9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My SOL">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/theme.css">
+<script src="js/ui/device.js"></script>
+</head>
+<body>
+<div class="app" id="app" data-connected="false" data-sidebar="open" data-log="open">
+  <header class="titlebar">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#2c57d6"/><g transform="translate(50 50) scale(1.25) translate(-50 -56.75)"><ellipse cx="52" cy="80.5" rx="27" ry="6.5" fill="#2249c0"/><g class="mk-stack"><path d="M25 66A25 9 0 0 0 75 66V75.5A25 9 0 0 1 25 75.5Z" fill="#d3dfff"/><path d="M61.25 74.04A25 9 0 0 0 75 66V75.5A25 9 0 0 1 61.25 83.54Z" fill="#a8bdf6"/><ellipse cx="50" cy="66" rx="25" ry="9" fill="#fff"/><path d="M25 52A25 9 0 0 0 75 52V61.5A25 9 0 0 1 25 61.5Z" fill="#d3dfff"/><path d="M61.25 60.04A25 9 0 0 0 75 52V61.5A25 9 0 0 1 61.25 69.54Z" fill="#a8bdf6"/><ellipse cx="50" cy="52" rx="25" ry="9" fill="#fff"/><path d="M25 38A25 9 0 0 0 75 38V47.5A25 9 0 0 1 25 47.5Z" fill="#d3dfff"/><path d="M61.25 46.04A25 9 0 0 0 75 38V47.5A25 9 0 0 1 61.25 55.54Z" fill="#a8bdf6"/><ellipse cx="50" cy="38" rx="25" ry="9" fill="#fff"/></g></g></svg>
+      <span>My SOL</span>
+    </div>
+    <nav class="menubar" aria-label="Main menu">
+      <button type="button" data-menu="file" aria-haspopup="menu" aria-expanded="false">File</button>
+      <button type="button" data-menu="query" aria-haspopup="menu" aria-expanded="false">Query</button>
+      <button type="button" data-menu="tools" aria-haspopup="menu" aria-expanded="false">Tools</button>
+      <button type="button" data-menu="help" aria-haspopup="menu" aria-expanded="false">Help</button>
+    </nav>
+    <div class="toolbar" role="toolbar" aria-label="Toolbar" id="toolbar"></div>
+    <div class="titlebar__spacer"></div>
+    <div class="conn" id="conn"><span class="conn__dot"></span><span>root@127.0.0.1</span></div>
+    <button class="tool" type="button" data-action="fullscreen" data-tip="Full screen" id="fsTop"></button>
+  </header>
+
+  <div class="body" id="body">
+    <aside class="sidebar" id="sidebar" aria-label="Databases and tables">
+      <div class="sidebar__head">
+        <label class="search"><span class="sr-only">Filter databases and tables</span><span id="searchIc"></span><input class="input" id="treeFilter" type="search" placeholder="Filter tables…" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+        <button class="tool" type="button" data-action="createMenu" data-tip="Create new" id="createBtn" aria-haspopup="menu"></button>
+      </div>
+      <div class="tree" id="tree" tabindex="0" role="tree"></div>
+      <div class="sidebar__foot" id="sideFoot"></div>
+    </aside>
+    <div class="splitter splitter--v" id="splitSide" role="separator" aria-orientation="vertical" aria-label="Resize tree"></div>
+    <main class="main" id="main">
+      <div class="tabs" role="tablist" id="tabs"><span class="tabs__ink" id="tabsInk"></span></div>
+      <div class="panels" id="panels"></div>
+    </main>
+    <div class="scrim" id="scrim" data-action="closeSidebar"></div>
+  </div>
+
+  <section class="log" id="log" aria-label="SQL log">
+    <div class="splitter splitter--h" id="splitLog" role="separator" aria-orientation="horizontal" aria-label="Resize SQL log"></div>
+    <div class="log__head" id="logHead"></div>
+    <div class="log__body" id="logBody" role="log" aria-live="polite"></div>
+  </section>
+
+  <footer class="statusbar" id="status"></footer>
+</div>
+
+<div class="rotate" role="dialog" aria-modal="true" aria-labelledby="rotTitle">
+  <svg class="rotate__phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2.5"/><path d="M18 11v2"/></svg>
+  <h2 id="rotTitle">Turn your phone upright</h2>
+  <p>On a phone, My SOL is laid out for holding it upright, so the keyboard leaves room for your SQL.</p>
+  <button class="btn" type="button" data-action="dismissRotate">Continue sideways</button>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input type="file" id="fileInput" accept=".sql,.txt,text/plain,application/sql" hidden>
+
+<script src="js/engine/errors.js"></script>
+<script src="js/engine/values.js"></script>
+<script src="js/engine/lexer.js"></script>
+<script src="js/engine/parser.js"></script>
+<script src="js/engine/catalog.js"></script>
+<script src="js/engine/eval.js"></script>
+<script src="js/engine/query.js"></script>
+<script src="js/engine/dml.js"></script>
+<script src="js/engine/ddl.js"></script>
+<script src="js/engine/sqlgen.js"></script>
+<script src="js/engine/engine.js"></script>
+<script src="js/data/samples.js"></script>
+<script src="js/ui/icons.js"></script>
+<script src="js/ui/dom.js"></script>
+<script src="js/ui/store.js"></script>
+<script src="js/ui/overlays.js"></script>
+<script src="js/ui/highlight.js"></script>
+<script src="js/ui/log.js"></script>
+<script src="js/ui/tree.js"></script>
+<script src="js/ui/grid.js"></script>
+<script src="js/ui/editor.js"></script>
+<script src="js/ui/tabs.js"></script>
+<script src="js/ui/hosttab.js"></script>
+<script src="js/ui/dbtab.js"></script>
+<script src="js/ui/designer.js"></script>
+<script src="js/ui/datatab.js"></script>
+<script src="js/ui/querytab.js"></script>
+<script src="js/ui/dialogs.js"></script>
+<script src="js/ui/session.js"></script>
+<script src="js/ui/app.js"></script>
+</body>
+</html>
